@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>کنکور ریاضی ۱۴۰۳</title>
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #202124;
+      --muted: #667085;
+      --line: #d0d5dd;
+      --surface: #ffffff;
+      --page: #f5f7fb;
+      --accent: #007c89;
+      --accent-strong: #005e66;
+      --answer: #0f6b3f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--page);
+      color: var(--ink);
+      font-family: Vazirmatn, Tahoma, "Segoe UI", Arial, sans-serif;
+    }
+
+    .page {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 28px 0 44px;
+    }
+
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .back-link {
+      min-height: 38px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      padding: 8px 12px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+      color: var(--accent-strong);
+    }
+
+    .exam-cover {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 26px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(32, 33, 36, .08);
+    }
+
+    .cover-top-info {
+      text-align: right;
+      font-size: 1.18rem;
+      font-weight: 700;
+      line-height: 1.9;
+      margin-bottom: 18px;
+    }
+
+    .cover-title-box {
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 22px;
+      text-align: center;
+      font-size: clamp(1.35rem, 4vw, 1.95rem);
+      font-weight: 700;
+      line-height: 1.9;
+      margin-bottom: 20px;
+    }
+
+    .cover-date-box {
+      display: inline-block;
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 8px 26px;
+      font-size: 1.1rem;
+      background: #fff;
+      margin-top: 12px;
+    }
+
+    .cover-divider {
+      height: 26px;
+      border-top: 3px solid var(--ink);
+      border-bottom: 3px solid var(--ink);
+      margin: 22px 0;
+    }
+
+    .cover-group-box {
+      border: 3px solid var(--ink);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+      font-size: clamp(1.3rem, 4vw, 1.85rem);
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    .cover-info-box {
+      border: 2px solid var(--ink);
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 1.08rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+      font-weight: 700;
+    }
+
+    .cover-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1.08rem;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .cover-table th,
+    .cover-table td {
+      border: 2px solid var(--ink);
+      padding: 10px;
+    }
+
+    .cover-table th {
+      background: #eef1f5;
+      font-weight: 700;
+    }
+
+    .cover-note {
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.9;
+    }
+
+    .question-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .question h2 {
+      margin: 0 0 12px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      letter-spacing: 0;
+    }
+
+    .question p {
+      margin: 0 0 14px;
+      line-height: 2;
+      font-size: 1.04rem;
+    }
+
+    .choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .choices li {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      line-height: 1.8;
+      background: #fbfcff;
+    }
+
+    .question-figure {
+      margin: 14px auto 16px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      width: min(100%, 440px);
+    }
+
+    .question-figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    details {
+      margin-top: 14px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+      color: var(--answer);
+      line-height: 2;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .mjx-container {
+      direction: ltr;
+    }
+
+    @media (max-width: 720px) {
+      .page {
+        width: min(100% - 20px, 960px);
+        padding: 18px 0 30px;
+      }
+
+      header {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .choices {
+        grid-template-columns: 1fr;
+      }
+
+      .exam-cover {
+        padding: 16px;
+      }
+
+      .cover-info-box {
+        flex-direction: column;
+      }
+
+      .cover-table {
+        font-size: .9rem;
+      }
+
+      .cover-table th,
+      .cover-table td {
+        padding: 8px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <h1>کنکور ریاضی نوبت دوم ـ تیرماه ۱۴۰۳<br>دفترچه شماره ۱ (ریاضیات)</h1>
+      </div>
+      <a class="back-link" href="../persian-math-page/">بازگشت به ویرایشگر</a>
+    </header>
+
+    <section class="exam-cover" aria-label="مشخصات آزمون">
+      <div class="cover-top-info">
+        صبح پنجشنبه ۱۴۰۳/۰۴/۲۱<br>
+        دفترچه شماره ۱
+      </div>
+
+      <div class="cover-title-box">
+        آزمون اختصاصی (سراسری) ورودی دانشگاه‌ها و<br>
+        مؤسسات آموزش عالی
+        <br>
+        <span class="cover-date-box">نوبت دوم ـ تیرماه ۱۴۰۳</span>
+      </div>
+
+      <div class="cover-divider"></div>
+
+      <div class="cover-group-box">
+        گروه آزمایشی علوم ریاضی و فنی
+      </div>
+
+      <div class="cover-info-box">
+        <span>تعداد سؤال: ۴۰</span>
+        <span>مدت پاسخگویی: ۷۰ دقیقه</span>
+      </div>
+
+      <table class="cover-table">
+        <thead>
+          <tr>
+            <th>ردیف</th>
+            <th>مواد امتحانی</th>
+            <th>تعداد سؤال</th>
+            <th>از شماره</th>
+            <th>تا شماره</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>۱</td>
+            <td>ریاضیات</td>
+            <td>۴۰</td>
+            <td>۱</td>
+            <td>۴۰</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="cover-note">
+        استفاده از ماشین‌حساب مجاز نیست.<br>
+        این آزمون، نمره منفی دارد.
+      </div>
+    </section>
+
+    <section class="question-list" aria-label="پرسش‌ها">
+      <article class="question">
+        <p>۱- اگر $x+۱$، $x-۱$، $۲x+۱$ و $x$ به ترتیب جملات چهارم، پنجم، هفتم و هشتم یک دنباله هندسی باشند، حاصل‌ضرب مقادیر ممکن برای قدرنسبت این دنباله، کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۱$</li>
+          <li>۲) $-۱$</li>
+          <li>۳) $۲$</li>
+          <li>۴) $-۲$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲- درخصوص گزاره منطقی $((p \Rightarrow q) \land r) \Rightarrow (p \Rightarrow r)$، کدام مورد صحیح است؟</p>
+        <ul class="choices">
+          <li>۱) همواره درست است.</li>
+          <li>۲) همواره نادرست است.</li>
+          <li>۳) تنها وقتی درست است که $p$ درست باشد.</li>
+          <li>۴) تنها وقتی درست است که $q$ نادرست باشد.</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳- اگر بزرگ‌ترین بازه‌ای که نمودار تابع $y = -۵x^۲ + ax - ۸$ در آن اکیداً صعودی است، بازه $(-\infty, ۲/۵]$ باشد، عرض رأس سهمی کدام است؟</p>
+        <ul class="choices">
+          <li>۱) ۱۳/۷۵</li>
+          <li>۲) ۱۴/۲۵</li>
+          <li>۳) ۲۳/۲۵</li>
+          <li>۴) ۲۴/۷۵</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۴- اگر $r(x)$ باقیمانده تقسیم $۲-x^{۱۴}$ بر $x^۲ + x + ۱$ باشد، مجموع ضرایب چندجمله‌ای $r(x)$ کدام است؟ $(x \neq ۱)$</p>
+        <ul class="choices">
+          <li>۱) صفر</li>
+          <li>۲) $-۱$</li>
+          <li>۳) $-۲$</li>
+          <li>۴) ۴</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۵- برای چند مقدار صحیح $m$، هر دو ریشه معادله $۲x^۲ + ۷x + m = ۰$ بزرگ‌تر از $-۳$ است؟</p>
+        <ul class="choices">
+          <li>۱) ۴</li>
+          <li>۲) ۳</li>
+          <li>۳) ۱</li>
+          <li>۴) صفر</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۶- در شکل زیر، قطر مربع هاشورخورده، کدام است؟</p>
+        <figure class="question-figure">
+          <img src="images/q006.png" alt="شکل سؤال ۶">
+        </figure>
+        <ul class="choices">
+          <li>۱) $۲٫۵\sqrt{۲}$</li>
+          <li>۲) $۳٫۵\sqrt{۲}$</li>
+          <li>۳) $\frac{۹}{۲\sqrt{۲}}$</li>
+          <li>۴) $\frac{۹}{\sqrt{۲}}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۷- در یک مستطیل، نقاط $A(۵,۲)$ و $C(۴,-۱)$ دو رأس غیرمجاور و دو رأس $B$ و $D$ روی خط $x - ۳y = ۳$ واقع‌اند. اختلاف طول نقاط $B$ و $D$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۳$</li>
+          <li>۲) $۳٫۵$</li>
+          <li>۳) $۱$</li>
+          <li>۴) $۱٫۵$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۸- ضابطه تابع قطعه‌ای $f$ به صورت $f(x) = \begin{cases} x^۲ - x - ۷ & x \ge ۱ \\ ۲x - ۱ & x < ۱ \end{cases}$ است، برای چند مقدار $a$، $f(۱-|a|) = f(|a| + ۲)$ است؟</p>
+        <ul class="choices">
+          <li>۱) $۴$</li>
+          <li>۲) $۳$</li>
+          <li>۳) $۲$</li>
+          <li>۴) $۱$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۹- نمودار تابع $f(x) = \sqrt{۱ - \sqrt{۱ + x}}$، در چند نقطه تابع وارون خود را قطع می‌کند؟</p>
+        <ul class="choices">
+          <li>۱) $۴$</li>
+          <li>۲) $۳$</li>
+          <li>۳) $۲$</li>
+          <li>۴) $۱$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۰- اگر $\log(۲ - x) - \log \frac{۱}{(x - ۲)^۲} = ۳$ باشد، مقدار $\log_{\sqrt{۲}}(-x)$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $-۶$</li>
+          <li>۲) $۶$</li>
+          <li>۳) $\frac{۱}{۴}$</li>
+          <li>۴) $-\frac{۱}{۴}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۱- در شکل زیر، مقدار $\cos ۲\alpha$ کدام است؟</p>
+        <figure class="question-figure">
+          <img src="images/q011.png" alt="شکل سؤال ۱۱">
+        </figure>
+        <ul class="choices">
+          <li>۱) $-\frac{۱}{۴}$</li>
+          <li>۲) $\frac{۳}{۴}$</li>
+          <li>۳) $\frac{۳}{۵}$</li>
+          <li>۴) $\frac{۴}{۵}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۲- اگر $۳\sin^۲ x + a\cos^۲ x = ۴$ باشد، $\cot^۲ x$ با کدام مورد برابر است؟</p>
+        <ul class="choices">
+          <li>۱) $\frac{۱}{a - ۴}$</li>
+          <li>۲) $\frac{۱}{۴ - a}$</li>
+          <li>۳) $\frac{۱}{a - ۳}$</li>
+          <li>۴) $\frac{۱}{۳ - a}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۳- در مثلث $ABC$، اگر $\tan(B - C) = \sqrt{۳}$ باشد، حاصل عبارت $\frac{۱ - ۲\cos(B + C)}{۴\sin B \cos C}$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $-۱$</li>
+          <li>۲) $-\frac{۱}{۲}$</li>
+          <li>۳) $\tan B$</li>
+          <li>۴) $\tan C$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۴- تعداد جواب‌های معادله $\cos(۲x - \frac{\pi}{۴}) + \cos(x + \frac{\pi}{۴}) = ۰$ در بازه $[-\frac{\pi}{۲}, \frac{\pi}{۲}]$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۱$</li>
+          <li>۲) $۲$</li>
+          <li>۳) $۳$</li>
+          <li>۴) $۴$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۵- اگر $\lim_{x\to ۰} \frac{a + \sqrt{(bx + ۱)(cx + ۱)}}{x} = ۲$ باشد، مقدار $\frac{b}{a} + \frac{c}{a}$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $-۲$</li>
+          <li>۲) $-۴$</li>
+          <li>۳) $-\frac{۱}{۲}$</li>
+          <li>۴) $-\frac{۱}{۴}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۶- برای چند مقدار $a$، تابع $f(x) = \frac{۳x^۲ - ۸x - ۳}{ax^۲ + (۱ - a)x + a + ۱}$ یک مجانب قائم دارد؟</p>
+        <ul class="choices">
+          <li>۱) $۲$</li>
+          <li>۲) $۴$</li>
+          <li>۳) $۵$</li>
+          <li>۴) $۷$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۷- به‌ازای مقادیر طبیعی $c$، تابع $$f(x) = \begin{cases} \sqrt{x^۲ - ۲x + ۱} & |x| \le c \\ ax^۲ + bx + ۲ & |x| > c \end{cases}$$ روی مجموعه اعداد حقیقی پیوسته است. کدام می‌تواند مقدار $\left[\frac{a}{b}\right]$ باشد؟</p>
+        <ul class="choices">
+          <li>۱) $-۱$</li>
+          <li>۲) $-۲$</li>
+          <li>۳) $-۳$</li>
+          <li>۴) $-۴$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۸- اگر $f(x) = \frac{۸ + \cos^۳ x}{۴ - \cos^۲ x}$ و $g(x) = \frac{۲}{۲ - \cos x}$ باشد، حاصل عبارت $f'(\frac{۷\pi}{۶}) - ۲g'(\frac{۷\pi}{۶})$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $\frac{۱}{۲}$</li>
+          <li>۲) $-\frac{۱}{۲}$</li>
+          <li>۳) $-\frac{\sqrt{۳}}{۲}$</li>
+          <li>۴) $\frac{\sqrt{۳}}{۲}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۱۹- به ازای چند مقدار صحیح $m$، تابع $f(x) = \begin{cases} b & x < a \\ b + (x - a)^m & x \ge a \end{cases}$ دارای نقطه گوشه‌ای است؟</p>
+        <ul class="choices">
+          <li>۱) صفر</li>
+          <li>۲) بیش از ۲</li>
+          <li>۳) ۲</li>
+          <li>۴) ۱</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۰- تابع $f$ با ضابطه $f(x) = \sqrt{x(۱ - |x|)}$ را درنظر بگیرید. اگر $m$ و $n$ به ترتیب تعداد نقاط ماکزیمم و مینیمم نسبی و $k$ تعداد نقاط بحرانی تابع $f$ باشند، مقدار $m + n + k$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۶$</li>
+          <li>۲) $۵$</li>
+          <li>۳) $۴$</li>
+          <li>۴) $۳$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۱- رضا می‌خواهد کتاب ریاضی و ۵ کتاب درسی دیگرش را روی هم بچیند. در چند حالت مختلف هنگام چیدن کتاب‌ها، کتاب‌های بیشتری بالای کتاب ریاضی قرار می‌گیرد؟</p>
+        <ul class="choices">
+          <li>۱) $۳۶۰$</li>
+          <li>۲) $۳۰۰$</li>
+          <li>۳) $۲۴۰$</li>
+          <li>۴) $۲۰۰$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۲- سکه‌ای را پرتاب می‌کنیم. اگر «رو» بیاید، ۲ سکه پرتاب کرده و اگر «پشت» بیاید، ۳ سکه را پرتاب می‌کنیم. با کدام احتمال همه سکه‌ها یکسان ظاهر می‌شوند؟</p>
+        <ul class="choices">
+          <li>۱) $\frac{۳}{۱۲}$</li>
+          <li>۲) $\frac{۳}{۱۶}$</li>
+          <li>۳) $\frac{۵}{۱۲}$</li>
+          <li>۴) $\frac{۵}{۱۶}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۳- میانگین دسته اول با ۵ داده مختلف برابر میانگین دسته دوم با ۶ داده است، به‌طوری که تنها داده متفاوت بین دو دسته، داده $a$ است. اگر واریانس دسته اول $\frac{۲}{۳}$ از واریانس دسته دوم بیشتر باشد، واریانس دسته اول کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۱$</li>
+          <li>۲) $۲٫۲۵$</li>
+          <li>۳) $۴$</li>
+          <li>۴) $۶٫۲۵$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۴- در جریان یک مسابقه بازیکن $A$ دو پنالتی می‌زند. این بازیکن با احتمال ۶۰ درصد پنالتی اول را گل می‌کند، دراین‌صورت احتمال گل شدن پنالتی دوم ۸۰ درصد و در غیر این‌صورت ۳۰ درصد خواهد بود. با کدام احتمال وضعیت گل شدن دو پنالتی متفاوت است؟</p>
+        <ul class="choices">
+          <li>۱) $۰٫۴۴$</li>
+          <li>۲) $۰٫۲۴$</li>
+          <li>۳) $۰٫۶$</li>
+          <li>۴) $۰٫۳$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۵- برای کدام گزاره، می‌توان مثال نقض ارائه کرد؟</p>
+        <ul class="choices">
+          <li>۱) هر چهارضلعی که قطرها یکدیگر را نصف کنند، متوازی‌الاضلاع است.</li>
+          <li>۲) اندازه میانه‌های وارد بر اضلاع مساوی در هر مثلث، با هم برابرند.</li>
+          <li>۳) هر چهارضلعی با قطرهای برابر و عمود بر هم، مربع است.</li>
+          <li>۴) نیمسازهای زاویه‌های داخلی هر مثلث همرسند.</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۶- مساحت مربع شکل زیر، چقدر است؟</p>
+        <figure class="question-figure">
+          <img src="images/q026.png" alt="شکل سؤال ۲۶">
+        </figure>
+        <ul class="choices">
+          <li>۱) $۱۳٫۳۱$</li>
+          <li>۲) $۷٫۲۹$</li>
+          <li>۳) $۸٫۴۱$</li>
+          <li>۴) $۱۰٫۲۴$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۷- در شکل زیر، $G$ مرکز ثقل مثلث $ABC$ است. اگر $GE = EC$ باشد، مقدار $\frac{BD}{FD}$ کدام است؟</p>
+        <figure class="question-figure">
+          <img src="images/q027.png" alt="شکل سؤال ۲۷">
+        </figure>
+        <ul class="choices">
+          <li>۱) $۹$</li>
+          <li>۲) $۸$</li>
+          <li>۳) $۶$</li>
+          <li>۴) $۵$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۸- در شکل زیر، دو مثلث $ABC$ و $BEH$ همنهشت هستند. اگر $AB = ۴$، $EH = ۸$ و $DF \parallel EH$ باشد، اندازه $BF$ کدام است؟</p>
+        <figure class="question-figure">
+          <img src="images/q028.png" alt="شکل سؤال ۲۸">
+        </figure>
+        <ul class="choices">
+          <li>۱) $۱٫۴$</li>
+          <li>۲) $۱٫۶$</li>
+          <li>۳) $۲٫۴$</li>
+          <li>۴) $۲٫۶$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۲۹- مماس‌های رسم‌شده بر دو دایره متقاطع در نقطه تقاطع دو دایره، بر هم عمودند. اگر شعاع دایره کوچک‌تر $۱٫۵$ و فاصله بین مراکز دو دایره $۲٫۵$ باشد، شعاع دایره بزرگ‌تر، کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $\sqrt{۳}$</li>
+          <li>۲) $\sqrt{۵}$</li>
+          <li>۳) $۳$</li>
+          <li>۴) $۲$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۰- در مثلث $ABC$، $BC = ۱۰$، نقطه $D$ وسط $BC$ و $DE$ و $DF$ به ترتیب نیمساز زوایای $A\hat{D}C$ و $A\hat{D}B$ هستند. اگر $AF = ۱۲\sqrt{۲}$ و $BF = ۳\sqrt{۲}$ باشد، طول نیمساز $DE$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۳$</li>
+          <li>۲) $۶$</li>
+          <li>۳) $\sqrt{۷}$</li>
+          <li>۴) $۲\sqrt{۷}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۱- میزان افزایش مساحت شکل زیر، بدون تغییر در محیط و تعداد اضلاع، کدام است؟</p>
+        <figure class="question-figure">
+          <img src="images/q031.png" alt="شکل سؤال ۳۱">
+        </figure>
+        <ul class="choices">
+          <li>۱) $۱۵$</li>
+          <li>۲) $۹$</li>
+          <li>۳) $۷٫۵$</li>
+          <li>۴) $۴٫۵$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۲- اگر $A^{-۱} = \begin{bmatrix} ۴ & -۱ \\ ۱ & -\frac{۱}{۲} \end{bmatrix}$ و $۲I - ۳A^{-۱}B^{-۱} = \begin{bmatrix} -۲ & -۴ \\ ۱ & -۱ \end{bmatrix}$ باشد، مجموع درایه‌های قطر اصلی ماتریس $۲A - ۳B^{-۱}$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $-۱$</li>
+          <li>۲) $-۲$</li>
+          <li>۳) $-۳$</li>
+          <li>۴) $-۴$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۳- اگر $A = \begin{bmatrix} ۱ & ۱ & ۱ \\ -۱ & -۲ & -۱ \\ ۱ & ۱ & ۱ \end{bmatrix}$ باشد، مجموع درایه‌های $A^۲$ چند برابر مجموع درایه‌های $A$ است؟</p>
+        <ul class="choices">
+          <li>۱) $۱$</li>
+          <li>۲) $-۱$</li>
+          <li>۳) $-۳$</li>
+          <li>۴) $۳$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۴- خط $x = -\frac{۵}{۴}$ خط هادی سهمی به معادله $۳y^۲ - ۳x - ay = ۰$ است. اختلاف مقادیر $a$ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۱۲$</li>
+          <li>۲) $۸$</li>
+          <li>۳) $۶$</li>
+          <li>۴) $۴$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۵- مساحت مثلثی برابر ۶۴ و مختصات وسط اضلاع آن نقاط $A(۳, a, b)$، $B(-۱, -a, b)$ و $C(۵, -۴, b)$ هستند. طول ضلع $AB$ کدام می‌تواند باشد؟</p>
+        <ul class="choices">
+          <li>۱) $۲\sqrt{۱۰}$</li>
+          <li>۲) $۴\sqrt{۱۰}$</li>
+          <li>۳) $۴\sqrt{۲}$</li>
+          <li>۴) $۱۰\sqrt{۲}$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۶- عدد صحیح $a$ مضرب ۸ و باقیمانده تقسیم آن بر ۲۳ برابر ۵ است. باقیمانده تقسیم $\frac{a}{۴}$ بر ۲۳ کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۵$</li>
+          <li>۲) $۷$</li>
+          <li>۳) $۱۳$</li>
+          <li>۴) $۱۹$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۷- در چند زیرمجموعه از مجموعه $\{۱۲, ۱۳, ۱۵, ۱۸, ۲۳, ۲۴, ۲۵, ۲۶\}$ حاصل‌ضرب کوچک‌ترین و بزرگ‌ترین عضو، مضرب ۱۵ است؟</p>
+        <ul class="choices">
+          <li>۱) $۵۹$</li>
+          <li>۲) $۶۰$</li>
+          <li>۳) $۶۱$</li>
+          <li>۴) $۶۲$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۸- به‌ازای برخی مقادیر طبیعی $n$، معادله سیاله $۵۷x + ۱۳۳y = ۲۲n - ۱$ دارای جواب است. مجموع ارقام کوچک‌ترین عدد دو رقمی $n$، کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۵$</li>
+          <li>۲) $۶$</li>
+          <li>۳) $۳$</li>
+          <li>۴) $۴$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۳۹- حداقل چند عضو از مجموعه $\{۱۴, ۱۵, ۱۶, \dots, ۲۰, ۲۲, ۲۳, ۲۴, \dots, ۲۸\}$ انتخاب کنیم تا به‌طور قطع، لااقل سه عضو انتخاب‌شده، اعداد متوالی باشند؟</p>
+        <ul class="choices">
+          <li>۱) $۱۲$</li>
+          <li>۲) $۱۱$</li>
+          <li>۳) $۱۰$</li>
+          <li>۴) $۹$</li>
+        </ul>
+      </article>
+
+      <article class="question">
+        <p>۴۰- در گراف $G$، $\Delta(G) + ۲\delta(G) = ۱۷$، $\Delta(\bar{G}) - \delta(\bar{G}) = ۲$ و $G$ با حداقل تعداد رأس رسم شده است. اگر $\bar{G}$ همبند باشد، بیشترین تعداد یال‌های گراف $G$، کدام است؟</p>
+        <ul class="choices">
+          <li>۱) $۳۰$</li>
+          <li>۲) $۲۸$</li>
+          <li>۳) $۲۶$</li>
+          <li>۴) $۲۴$</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
